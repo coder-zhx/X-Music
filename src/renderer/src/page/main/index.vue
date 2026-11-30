@@ -7,9 +7,11 @@ import playService from '@renderer/service/playService'
 import { computed, onMounted, ref } from 'vue'
 import pageAlive from '@renderer/components/page-alive.vue'
 import DownloadFloatBtn from '@renderer/components/download-float-btn.vue'
+import useCheckUpdate from '@renderer/hooks/useCheckUpdate'
 
 const appStore = useAppStore()
 const userStore = useUserStore()
+const { checkUpdate } = useCheckUpdate()
 const loading = ref(false)
 
 const showFooter = computed(() => {
@@ -32,6 +34,8 @@ onMounted(() => {
   if (appStore.systemConfig.autoPlay && playService.state.value.curSong) {
     playService.resume()
   }
+
+  checkUpdate()
 })
 </script>
 

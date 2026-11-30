@@ -519,3 +519,10 @@ export async function todaySongDislike(id): Promise<Res> {
 export async function getRecentSongList(): Promise<Res> {
   return await http.get(`/record/recent/song`)
 }
+
+/**
+ * 获取歌曲url
+ */
+export async function getNewVersion(): Promise<any> {
+  return await http.get('https://www.itcode.top/x-music/version.json')
+}

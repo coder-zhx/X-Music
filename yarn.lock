@@ -1812,6 +1812,11 @@ compare-version@^0.1.2:
   resolved "https://repo.huaweicloud.com/repository/npm/compare-version/-/compare-version-0.1.2.tgz"
   integrity sha512-pJDh5/4wrEnXX/VWRZvruAGHkzKdr46z11OlTPN+VrATlWWhSKewNCJ1futCO5C7eJB3nPMFZA1LeYtcFboZ2A==
 
+compare-versions@^6.1.1:
+  version "6.1.1"
+  resolved "https://repo.huaweicloud.com/repository/npm/compare-versions/-/compare-versions-6.1.1.tgz"
+  integrity sha512-4hm4VPpIecmlg59CHXnRDnqGplJFrbLG4aFEl5vl6cK1u76ws3LLvX7ikFnTDl5vo39sjWD6AaDPYodJp/NNHg==
+
 compress-commons@^4.1.2:
   version "4.1.2"
   resolved "https://repo.huaweicloud.com/repository/npm/compress-commons/-/compress-commons-4.1.2.tgz"

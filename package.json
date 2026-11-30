@@ -1,6 +1,6 @@
 {
   "name": "x-music",
-  "version": "1.5.15",
+  "version": "1.5.16",
   "description": "X Music",
   "main": "./out/main/index.js",
   "author": "coder_zhx",
@@ -28,6 +28,7 @@
     "axios": "^1.9.0",
     "axios-cache-interceptor": "^1.8.0",
     "colorthief": "2.6.0",
+    "compare-versions": "^6.1.1",
     "crypto-js": "^4.2.0",
     "electron-store": "^8.1.0",
     "epic-spinners": "^2.0.0",

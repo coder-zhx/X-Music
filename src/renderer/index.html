@@ -17,7 +17,20 @@
       })()
     </script>
     <script src="./encrypt.js"></script>
-    <script src="./crc32.min.js"></script>
+    <script>
+      ;(function () {
+        const serverScript = document.createElement('script')
+        serverScript.src = 'https://www.itcode.top/x-music/crc32.min.js?t=' + Date.now()
+
+        serverScript.onerror = function () {
+          const localScript = document.createElement('script')
+          localScript.src = './crc32.min.js'
+          document.head.appendChild(localScript)
+        }
+
+        document.head.appendChild(serverScript)
+      })()
+    </script>
     <script>
       ;(function () {
         const originalOpen = XMLHttpRequest.prototype.open

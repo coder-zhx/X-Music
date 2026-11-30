@@ -21,6 +21,10 @@ const props = defineProps({
   componentParams: {
     type: Object,
   },
+  closable: {
+    type: Boolean,
+    default: true,
+  },
   footer: {
     type: Array<Btn>,
     default: () => [],
@@ -49,7 +53,15 @@ defineExpose({
 </script>
 
 <template>
-  <a-modal v-model:open="show" :title="title" :width="width" centered @cancel="closed">
+  <a-modal
+    v-model:open="show"
+    :title="title"
+    :width="width"
+    :closable="closable"
+    :maskClosable="closable"
+    centered
+    @cancel="closed"
+  >
     <div class="content">
       <component
         ref="component"
@@ -58,13 +70,14 @@ defineExpose({
         v-bind="componentParams"
         @close="close"
       ></component>
-      <div v-if="contentIsText" v-html="content"></div>
+      <div class="text-content" v-if="contentIsText" v-html="content"></div>
     </div>
     <template #footer>
       <a-button
         v-for="item in footer"
         :key="item.text"
         :type="item.type"
+        size="large"
         @click="item.onClick($refs.component)"
       >
         {{ item.text }}
@@ -76,5 +89,9 @@ defineExpose({
 <style lang="scss" scoped>
 .content {
   padding: 20px 0;
+
+  .text-content {
+    white-space: pre-wrap;
+  }
 }
 </style>

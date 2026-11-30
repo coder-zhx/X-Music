@@ -16,6 +16,7 @@ import broadcastService from '@renderer/service/broadcastService'
 import lyricService from '@renderer/service/lyricService'
 import LoginModal from '@renderer/components/login-modal.vue'
 
+const __APP_VERSION__ = window.__APP_VERSION__
 const appStore = useAppStore()
 const userStore = useUserStore()
 const Modal = useModal()
@@ -264,7 +265,7 @@ function openWeb(link) {
           <div class="group-content about-info">
             <div class="item">
               <div class="item-title">版本:</div>
-              <div class="item-content">v1.5.15</div>
+              <div class="item-content">v{{ __APP_VERSION__ }}</div>
             </div>
             <div class="item">
               <div class="item-title">作者:</div>
@@ -282,8 +283,10 @@ function openWeb(link) {
             <div class="item">
               <div class="item-title">新版本下载:</div>
               <div class="item-content">
+                <a-button @click="openWeb('https://www.itcode.top/x-music')">官网</a-button>
                 <a-button
                   @click="openWeb('https://pan.quark.cn/s/072af8782c97?entry=webother#/list/share')"
+                  style="margin-left: 10px"
                 >
                   夸克网盘
                 </a-button>
